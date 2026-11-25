@@ -1,0 +1,73 @@
+WHAT IS GIT ? 
+It is a distributed version control system, it records the complete history of our files as snapshots and lets multiple developers work together without overwriting each other's changes
+
+THE 4 WORKING AREAS : 
+- Working directory : the actual files on our hard drive we're working on
+- Staging area : pre-commit buffer where one select which modified filse to include in his next commit
+- Local repository : the git folder on our computer that stores our project's entire committed history.
+- Remote repository : version of our folder hosted on a distant server
+we can add the stash : temporary storage stack that saves uncommitted changes and reverts one's directory to a clean state
+
+
+MOVING DATA FROM AN AREA TO AN OTHER : 
+
+- Moving forward : 
+working directory --> staging area : 
+  git add <file> (add only a specified file)
+  git add dir_name/ (add a directory named dir_name)
+  git add . (add all the current directory)
+  git add -A (add the whole repository)
+  git add -u (update, adds only the tracked files)
+  git add -p (patch, makes you chose which parts to add or not)
+staging area --> local repository : 
+  git commit -m "message" (saves the commit with the message)
+  git commit (opens a text editor to make you write a message for a commit)
+  git commit --amend (change the last commit instead of creating a new one)
+local repository --> remote repository : 
+  git push
+  git push --set-upstream 
+  git push --force-with-lease (push the content and replace the history of the distant branch with the local history (necessery if the commit was an amend))
+
+- Moving backwards : 
+remote repository --> local/working repository :
+  git fetch (downloads all new commits, branch and tags in our local repository)
+remote repository --> working directory :
+  git pull 
+staging area --> working directory : 
+  git restore <file>
+  git restore --staged <file> (deletes a file from staging area and puts it exactly as it was in the working directory)
+local repository --> staging area :  
+  git reset (goes back to a former commit and deletes the current ones)
+  git reset --soft HEAD~1 (cancels the last commit and put it back in the staging area)
+  git reset --mixed HEAD~1 (cancels the last commit and put it back in the working directory)
+  git reset --hard HEAD~1 (deletes totally the last commit)
+revert a push : 
+  git revert <commit_hash> (creates a commit that reverses the pushed aimed for)
+  git revert --no-commit <commit_hash> (cancels a commit in the working directory and the staging area)
+change pov : 
+  git switch <branch> (replaces the files in ones working repo by the last commit in the chosen branch)
+  git checkout <commit_hash> (allows to inspect a commit)
+
+
+
+not over yet ...
+
+
+
+
+The Stash : 
+  git stash 
+  git stash pop
+  git stash apply 
+
+I - Configuration : 
+git config --global user.name "Name"
+git config --global user.email "your.email@example.com"
+
+II - 
+git status 
+git add [file]
+git reset [file]
+git diff 
+git diff --staged
+git commit -m "descriptive message"
