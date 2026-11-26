@@ -1,17 +1,22 @@
-WHAT IS GIT ? 
+0 - WHAT IS GIT ? 
+
 It is a distributed version control system, it records the complete history of our files as snapshots and lets multiple developers work together without overwriting each other's changes
 
-THE 4 WORKING AREAS : 
+THE 4 WORKING AREAS 
 - Working directory : the actual files on our hard drive we're working on
 - Staging area : pre-commit buffer where one select which modified filse to include in his next commit
 - Local repository : the git folder on our computer that stores our project's entire committed history.
 - Remote repository : version of our folder hosted on a distant server
 we can add the stash : temporary storage stack that saves uncommitted changes and reverts one's directory to a clean state
 
+I - SETUP AND INIT  
+git config --global user.name "Name" (set a name identifiable for credit)
+git config --global user.email "your.email@example.com" (set an email adress)
+git init (initialize an existing directory as a Git repository)
+git clone[url] (retrieve an entire repository from a hosted location via URL
 
-MOVING DATA FROM AN AREA TO AN OTHER : 
-
-- Moving forward : 
+II - STAGE AND SNAPSHOT 
+git status (shows modified files in working directory and what is staged for the next commit)
 working directory --> staging area : 
   git add <file> (add only a specified file)
   git add dir_name/ (add a directory named dir_name)
@@ -23,51 +28,89 @@ staging area --> local repository :
   git commit -m "message" (saves the commit with the message)
   git commit (opens a text editor to make you write a message for a commit)
   git commit --amend (change the last commit instead of creating a new one)
+
+III - SHARE AND UPDATE  
 local repository --> remote repository : 
   git push
   git push --set-upstream 
   git push --force-with-lease (push the content and replace the history of the distant branch with the local history (necessery if the commit was an amend))
-
-- Moving backwards : 
-remote repository --> local/working repository :
+remote --> Local / Working repository : 
+  git remote add origin <url> (connect a local repository to a remote server URL
   git fetch (downloads all new commits, branch and tags in our local repository)
-remote repository --> working directory :
-  git pull 
-staging area --> working directory : 
-  git restore <file>
-  git restore --staged <file> (deletes a file from staging area and puts it exactly as it was in the working directory)
-local repository --> staging area :  
+  git pull (fetch and merge immediatly merge remote changes into your working directory)
+
+IV - BRANCH & MERGE :
+- Managing branches :
+  git branch (list your branches, a * appears next to the active branch)
+  git branch <branch_name> (create a new branch at the current commit)
+  git branch -d <branch_name> (delete a local branch)
+- Switching & combining :
+  git switch <branch> (replaces the files in one's working directory by the last commit in the chosen branch)
+  git checkout <branch> (older command to switch to another branch)
+  git merge <branch> (merge the specified branch's history into the current one)
+  git rebase <branch> (apply any commits of current branch ahead of specified one for a linear history)
+
+
+V - INSPECT & COMPARE :
+- History & changes :
+  git log (show all commits in the current branch's history)
+  git diff (diff of what is changed in working directory but not staged)
+  git diff --staged (diff of what is staged but not yet committed)
+  git show <commit_hash> (show metadata and line-by-line changes of a specific commit)
+
+
+VI - TRACKING PATH CHANGES 
+- File tracking :
+  git rm <file> (delete the file from project and stage the removal for commit)
+  git rm --cached <file> (stop tracking a file in Git without deleting it from disk)
+  git mv <existing_path> <new_path> (change an existing file path and stage the move)
+
+VII - MOVING BACKWARDS & REWRITING HISTORY 
+- staging area <--> working directory : 
+  git restore <file> (discards unstaged modifications in the working directory)
+  git restore --staged <file> (deletes a file from staging area and puts it back in the working directory, replaces git reset <file>)
+- local repository --> staging area / working directory :  
   git reset (goes back to a former commit and deletes the current ones)
-  git reset --soft HEAD~1 (cancels the last commit and put it back in the staging area)
-  git reset --mixed HEAD~1 (cancels the last commit and put it back in the working directory)
-  git reset --hard HEAD~1 (deletes totally the last commit)
-revert a push : 
-  git revert <commit_hash> (creates a commit that reverses the pushed aimed for)
-  git revert --no-commit <commit_hash> (cancels a commit in the working directory and the staging area)
-change pov : 
-  git switch <branch> (replaces the files in ones working repo by the last commit in the chosen branch)
-  git checkout <commit_hash> (allows to inspect a commit)
+  git reset --soft HEAD~1 (cancels the last commit and puts it back in the staging area)
+  git reset --mixed HEAD~1 (cancels the last commit and puts it back in the working directory)
+  git reset --hard HEAD~1 (deletes totally the last commit and all changes)
+- revert a push : 
+  git revert <commit_hash> (creates a new commit that reverses the pushed commit aimed for)
+  git revert --no-commit <commit_hash> (cancels a commit in the working directory and the staging area without committing yet)
+- inspect past commit :
+  git checkout <commit_hash> (allows to inspect a past commit in read-only mode)
 
 
+VIII - THE STASH (Temporary commits) 
+Works like a LIFO stack where one can pile up multiple temporary snapshots of uncommitted work without creating a commit :
+  git stash (save all uncommitted changes in already-tracked files onto the stack and reverts your files back to the last commit)
+  git stash -u (save uncommitted changes including untracked new files)
+  git stash list (lists all saved stashes in the stack indexed starting at 0)
+  git stash pop (reapplies the most recent stash to your working directory and removes it from the stack)
+  git stash apply (reapplies the most recent stash to your working directory while keeping a copy in the stack)
+  git stash apply(or pop) stash@{2} (apply or pop a specific stash from the list instead of the latest)
+  git stash drop (discard the changes from top of stash stack)
+  git stash branch <newbranchname> (creates a new branch starting from the commit where the stash was created)
 
-not over yet ...
+
+IX - OPTIONS WITH DASHES (Specific for each command) : 
+- Rule of implementation :
+  single dash + a letter that corresponds to a specific option
+  double dash + the full name of the option
+  it is possible to combine letters to combine options (-am is the same as -a -m)
+- Specific options : 
+  -m (message, allows to write a description message with the action)
+  -a (all, stages all tracked files already modified on commit, or lists local and remote branches on branch)
+  -A (All, stages the whole repository on add)
+  -p (patch, splits the code in chunks and asks one by one if you want to apply the action)
+  -u (update, adds only tracked files on add ; includes untracked files on stash ; sets upstream on push)
+  -f (force, forces your action even if it might harm the project)
+  -d (delete, deletes a local branch or tag)
 
 
-
-
-The Stash : 
-  git stash 
-  git stash pop
-  git stash apply 
-
-I - Configuration : 
-git config --global user.name "Name"
-git config --global user.email "your.email@example.com"
-
-II - 
-git status 
-git add [file]
-git reset [file]
-git diff 
-git diff --staged
-git commit -m "descriptive message"
+X - git ignore : 
+  What it is: .gitignore is a plain text file at the root of your repository that lists files and folders Git must ignore.
+  Purpose: It prevents secrets (like .env), heavy dependencies (like node_modules/), and system files from being committed or pushed.
+  Usage: Write one file or folder pattern per line (ending folder names with /), and Git ignores them immediately upon saving.
+  Sharing: Commit the .gitignore file itself so your teammates use the exact same ignore rules.
+  Caveat: It only applies to untracked files; already-committed files must be untracked first using git rm --cached <file>
