@@ -1,1 +1,43 @@
-bash here
+0 - WHAT IS BASH ?
+Bash is a command-line use to interact directly with the operating system, and navigate the file system
+
+
+I - Navigation and Location 
+pwd (shows full path of your current folder)
+ls (list files and folder in current directory)
+  -l (long format, with more information)
+  -a (all, include hidden files)
+  -la (combines l and a)
+cd <directory> (change directory to the specified folder)
+  .. (change to parent)
+  ~ (jumps to home directory)
+  - (back to previous directory)
+echo $HOME (prints the full path from home directory)
+
+II - File and directory management
+mkdir <directory> (creates a folder named directory)
+  -p a/b/c (creates nested parent directories automatically if they do not exist)
+touch <file> (creates an empty file named file)
+cp <source> <destination> (copies a file)
+  -r <source> <destination> (copies a folder)
+mv <source> <destination> (moves a file or renames it if kept in the same folder)
+rm <> (removes a file)
+  -r <> (directory)
+* (matches any sequence of characters, e.g. ls e* lists all files starting with the letter e)
+
+III - Reading and Searching in files
+cat <file> (prints the content of a file in the terminal)
+less <> (show a long file page by page, scroll with arrows and quit with q)
+head <> (show first 10 lines of the file)
+tail <> (show last 10 lines of a file)
+grep "word" <> (searches for word in a file)
+  -rn (in a direectory)
+
+IV - Permissions and Execution
+sudo <command> (superuser do, execute a command with root priviledges)
+<command> --help (displays the built in manual)
+python --version / python3 --version (checks the installed Python version)
+py <script.py> (executes a Python script)
+py (launches the interactive Python interpreter)
+
+
