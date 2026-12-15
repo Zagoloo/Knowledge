@@ -1,1 +1,104 @@
-object oriented programation here 
+I - CORE CONCEPTS :
+
+  Object : 
+Entity with an immutable identity, type and class. But sith a mutable state (attributes) and behaviour (methods).
+It offers services to other objects and uses services from other objects.
+  
+  State of an object : 
+set of attributes
+set of links to other objects 
+
+  A service : 
+An operation set by a method. To ask a service, an object send a message to abother object.
+
+  A polymorphism : 
+For different objects, a same message can result to different awnsers 
+
+  Encapsulation : 
+Differenciation between a public and a private part of the object (not granted by python)
+ 
+  Class : 
+Objects are instantiated from a class, which is a blueprint for objects that sets its states (attributes and links) and its behaviour (methods)
+
+
+II - CLASS & INSTANCES :
+
+defining a class :  
+  class classname :
+  
+instantiate an object from a class : 
+  obj = classname()
+  
+copy a reference (points to the same object in memory) :
+  obj2 = obj
+  
+testing if an object is an instance of a class : 
+  isinstance(object,class) --> returns TRUE or FALSE  
+
+
+III - CONSTRUCTOR & METHODS : 
+
+call the constructor : 
+  def __init__(self, parameter1, parameter2) :
+
+implement a method : 
+  class classname : 
+    def method(self, param1): 
+      retern (whatever(param1))
+
+call a method : (it requiers all the attributes set ine the consructor)
+  obj = classname()
+  obj.method()
+
+
+IV - ATTRIBUTES
+
+implement an attribute : 
+  def __init__(self, parameter1, parameter2) : 
+    self.attribute1 = ...
+    self.attribute2 = parameter1
+    self.attribute3 = g(parameter1, parameter2)
+  
+implement a protected attribute : (in python, it is just a convention, devs don't touch attributes with a _ in front of the name)
+  def __init__(self, parameter1, parameter2) : 
+    self._protectedattrib = ...
+  
+implement a private attribute : (python changes the name of the attribute to protect it (but it is just still a convention))
+  def __init__(self, parameter1, parameter2) : 
+    self.__privateattrib = ...
+
+access protected and private attributes, Java method (with getters and setters) : 
+  to access an attribute, one must define two methods in the constructor, one get, the getter, and one set, the setter
+  here, the value for the attribute x can be modified with the setter and it allows you to implement conditions 
+  it works the same for private attributes but with .__x
+  class classname : 
+    def __init__(self, x):
+        self._x = x
+    def get_x(self):
+        return self._x
+    def set_x(self, new_x):
+        self._x = new_x
+
+access protected and private attributes, Python method (with @property) :
+  to build the accessor, create the getter with @property on top of a method named after the attribute
+  then, creates the setter with @name.setter
+  we  can now call the attribute as usual and it will work fine
+  class Point:
+    def __init__(self, x):     
+        self._x = x           
+    @property                     #Mot clé python qui crée l'objet property et range la fonction en dessous dans la case lecture
+    def x(self):              
+        return self._x
+    @x.setter                     #Appelle la méthode .setter dans l'objet property pour ranger la fonction en dessous dans la case écriture
+    def x(self, new_x):       
+        self._x = new_x
+
+V - LINKS 
+
+a link to an object is simply using a method or an attribute from an other object 
+
+VI - SPECIALIZATION 
+
+
+
+
